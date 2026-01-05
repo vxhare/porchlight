@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Porchlight | A Bicycle Journey Toward America's Civic Revival</title>
+    <meta name="description" content="5,000 miles by bicycle. 60-90 towns. The most comprehensive field study of American civic life since Bowling Alone.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Twilight Blues */
+            --night: #0a1628;
+            --twilight: #162742;
+            --dusk: #1e3a5f;
+            --horizon: #2d4a6f;
+
+            /* Porch Light Warmth */
+            --glow: #e8b86d;
+            --amber: #d4a254;
+            --honey: #c4923e;
+            --ember: #b37d2e;
+
+            /* Warm Earth */
+            --cream: #f8f4eb;
+            --parchment: #f0e9dc;
+            --linen: #e8dfd0;
+            --dust: #d4c9b8;
+
+            /* Text */
+            --ink: #1a1815;
+            --text: #3d3730;
+            --text-light: #6b635a;
+            --text-muted: #9a9088;
+
+            /* Accents */
+            --sage: #7a8b7a;
+            --rust: #a85d3b;
+
+            /* Typography */
+            --font-display: 'Libre Baskerville', Georgia, serif;
+            --font-body: 'Source Sans 3', -apple-system, sans-serif;
+
+            /* Glow Effects */
+            --glow-soft: 0 0 60px rgba(232, 184, 109, 0.3);
+            --glow-medium: 0 0 100px rgba(232, 184, 109, 0.4);
+            --glow-strong: 0 0 150px rgba(232, 184, 109, 0.5);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Noise Texture Overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10000;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.5s ease;
+        }
+
+        .nav.scrolled {
+            background: rgba(248, 244, 235, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            padding: 1rem 2rem;
+        }
+
+        .nav.dark-section {
+            background: transparent;
+        }
+
+        .nav.dark-section.scrolled {
+            background: rgba(10, 22, 40, 0.95);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        .nav.dark-section .nav-logo {
+            color: var(--cream);
+        }
+
+        .logo-light {
+            width: 12px;
+            height: 12px;
+            background: var(--glow);
+            border-radius: 50%;
+            box-shadow: var(--glow-soft);
+            animation: flicker 4s ease-in-out infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; box-shadow: var(--glow-soft); }
+            50% { opacity: 0.85; box-shadow: 0 0 40px rgba(232, 184, 109, 0.25); }
+            75% { opacity: 0.95; box-shadow: var(--glow-soft); }
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            transition: color 0.3s ease;
+        }
+
+        .nav.dark-section .nav-link {
+            color: rgba(248, 244, 235, 0.7);
+        }
+
+        .nav-link:hover {
+            color: var(--amber);
+        }
+
+        .nav-cta {
+            padding: 0.6rem 1.25rem;
+            background: var(--ink);
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .nav.dark-section .nav-cta {
+            background: var(--glow);
+            color: var(--night);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(180deg, var(--night) 0%, var(--twilight) 40%, var(--dusk) 70%, var(--horizon) 100%);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 6rem 2rem;
+            overflow: hidden;
+        }
+
+        /* Stars */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 0.2; }
+        }
+
+        /* Horizon Glow */
+        .horizon-glow {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40%;
+            background: radial-gradient(ellipse 120% 80% at 50% 100%, rgba(232, 184, 109, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        /* Town Silhouette */
+        .town-silhouette {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            pointer-events: none;
+        }
+
+        .town-silhouette svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Porch Lights in silhouette */
+        .porch-light {
+            fill: var(--glow);
+            filter: url(#glow);
+            animation: porch-flicker 5s ease-in-out infinite;
+        }
+
+        .porch-light:nth-child(2) { animation-delay: -1.5s; }
+        .porch-light:nth-child(3) { animation-delay: -3s; }
+        .porch-light:nth-child(4) { animation-delay: -0.5s; }
+
+        @keyframes porch-flicker {
+            0%, 100% { opacity: 1; }
+            30% { opacity: 0.9; }
+            50% { opacity: 1; }
+            70% { opacity: 0.85; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 900px;
+            color: var(--cream);
+        }
+
+        .hero-date {
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--glow);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeUp 1s ease 0.2s forwards;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 1s ease 0.4s forwards;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--glow);
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 400;
+            font-style: italic;
+            color: rgba(248, 244, 235, 0.8);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 1.6;
+            opacity: 0;
+            animation: fadeUp 1s ease 0.6s forwards;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeUp 1s ease 0.8s forwards;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-value {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: var(--glow);
+            line-height: 1;
+        }
+
+        .hero-stat-label {
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(248, 244, 235, 0.6);
+            margin-top: 0.5rem;
+        }
+
+        .hero-cta {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            opacity: 0;
+            animation: fadeUp 1s ease 1s forwards;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--glow);
+            color: var(--night);
+        }
+
+        .btn-primary:hover {
+            background: var(--amber);
+            transform: translateY(-2px);
+            box-shadow: var(--glow-soft);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--cream);
+            border: 1px solid rgba(248, 244, 235, 0.3);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--glow);
+            color: var(--glow);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(248, 244, 235, 0.5);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            animation: fadeUp 1s ease 1.2s forwards;
+            opacity: 0;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(180deg, rgba(248, 244, 235, 0.5) 0%, transparent 100%);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { transform: scaleY(1); opacity: 0.5; }
+            50% { transform: scaleY(0.6); opacity: 0.3; }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 400;
+            line-height: 1.2;
+            color: var(--ink);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title em {
+            font-style: italic;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--cream);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: start;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-content p:first-of-type::first-letter {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            float: left;
+            line-height: 0.8;
+            margin-right: 0.5rem;
+            margin-top: 0.1em;
+            color: var(--amber);
+        }
+
+        .about-quote {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--ink);
+            border-left: 3px solid var(--glow);
+            padding-left: 1.5rem;
+            margin: 2.5rem 0;
+            line-height: 1.5;
+        }
+
+        .about-quote cite {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-style: normal;
+            color: var(--text-light);
+            margin-top: 0.75rem;
+        }
+
+        .about-sidebar {
+            position: sticky;
+            top: 6rem;
+        }
+
+        .what-ill-find {
+            background: var(--parchment);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--linen);
+        }
+
+        .what-ill-find h3 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            color: var(--ink);
+            margin-bottom: 1.5rem;
+        }
+
+        .place-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .place-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .place-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--cream);
+            border: 1px solid var(--dust);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        /* Rider Section */
+        .rider {
+            background: var(--parchment);
+            border-top: 1px solid var(--linen);
+            border-bottom: 1px solid var(--linen);
+        }
+
+        .rider-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .rider-image {
+            aspect-ratio: 3/4;
+            background: var(--linen);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rider-image-placeholder {
+            font-family: var(--font-display);
+            font-size: 6rem;
+            color: var(--dust);
+        }
+
+        .rider-content h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: var(--ink);
+            margin-bottom: 1.5rem;
+        }
+
+        .rider-content p {
+            font-size: 1.1rem;
+            color: var(--text);
+            margin-bottom: 1.25rem;
+            line-height: 1.8;
+        }
+
+        .rider-credentials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 2rem;
+        }
+
+        .credential {
+            padding: 0.5rem 1rem;
+            background: var(--cream);
+            border: 1px solid var(--dust);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Route Map Section */
+        .route {
+            background: var(--night);
+            color: var(--cream);
+            padding: 8rem 2rem;
+        }
+
+        .route .section-label {
+            color: var(--glow);
+        }
+
+        .route .section-title {
+            color: var(--cream);
+            max-width: 600px;
+        }
+
+        .route-intro {
+            font-size: 1.2rem;
+            color: rgba(248, 244, 235, 0.8);
+            max-width: 600px;
+            margin-bottom: 4rem;
+            line-height: 1.7;
+        }
+
+        .map-container {
+            position: relative;
+            background: var(--twilight);
+            border-radius: 12px;
+            padding: 3rem;
+            margin-bottom: 4rem;
+            overflow: hidden;
+        }
+
+        .map-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 30% 50%, rgba(232, 184, 109, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .usa-map {
+            width: 100%;
+            height: auto;
+            opacity: 0.9;
+        }
+
+        .usa-map .state {
+            fill: var(--dusk);
+            stroke: var(--horizon);
+            stroke-width: 0.5;
+            transition: fill 0.3s ease;
+        }
+
+        .usa-map .state:hover {
+            fill: var(--horizon);
+        }
+
+        .usa-map .route-line {
+            fill: none;
+            stroke: var(--glow);
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            filter: drop-shadow(0 0 8px rgba(232, 184, 109, 0.5));
+            animation: drawRoute 3s ease forwards 1s;
+        }
+
+        @keyframes drawRoute {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .usa-map .route-dot {
+            fill: var(--glow);
+            filter: drop-shadow(0 0 6px rgba(232, 184, 109, 0.8));
+        }
+
+        .map-legend {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            color: rgba(248, 244, 235, 0.7);
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .legend-dot.start { background: var(--glow); }
+        .legend-dot.route {
+            width: 24px;
+            height: 3px;
+            border-radius: 2px;
+            background: var(--glow);
+        }
+
+        /* Share Knowledge Form */
+        .share-knowledge {
+            background: var(--twilight);
+            border-radius: 12px;
+            padding: 3rem;
+            border: 1px solid rgba(232, 184, 109, 0.2);
+        }
+
+        .share-knowledge h3 {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            color: var(--cream);
+            margin-bottom: 0.75rem;
+        }
+
+        .share-knowledge > p {
+            color: rgba(248, 244, 235, 0.7);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .knowledge-examples {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .example-chip {
+            padding: 0.5rem 1rem;
+            background: rgba(232, 184, 109, 0.1);
+            border: 1px solid rgba(232, 184, 109, 0.3);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            color: var(--glow);
+            font-style: italic;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: rgba(248, 244, 235, 0.8);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 0.875rem 1rem;
+            background: var(--night);
+            border: 1px solid rgba(248, 244, 235, 0.15);
+            border-radius: 6px;
+            color: var(--cream);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(248, 244, 235, 0.4);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--glow);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-submit {
+            margin-top: 1rem;
+        }
+
+        /* Ride Along Section */
+        .ride-along {
+            background: var(--cream);
+            border-bottom: 1px solid var(--linen);
+        }
+
+        .ride-along-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .ride-along-header p {
+            font-size: 1.2rem;
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .participation-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .participation-card {
+            background: var(--parchment);
+            border: 1px solid var(--linen);
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .participation-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--amber);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .participation-card.selected {
+            border-color: var(--amber);
+            background: linear-gradient(180deg, rgba(232, 184, 109, 0.08) 0%, var(--parchment) 100%);
+        }
+
+        .participation-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .participation-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            color: var(--ink);
+            margin-bottom: 0.75rem;
+        }
+
+        .participation-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .ride-along-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--parchment);
+            border: 1px solid var(--linen);
+            border-radius: 12px;
+            padding: 3rem;
+        }
+
+        .ride-along-form h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--ink);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .ride-along-form .form-group label {
+            color: var(--text);
+        }
+
+        .ride-along-form .form-group input,
+        .ride-along-form .form-group textarea,
+        .ride-along-form .form-group select {
+            background: var(--cream);
+            border-color: var(--dust);
+            color: var(--ink);
+        }
+
+        .ride-along-form .form-group input::placeholder,
+        .ride-along-form .form-group textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .ride-along-form .form-group input:focus,
+        .ride-along-form .form-group textarea:focus {
+            border-color: var(--amber);
+        }
+
+        .btn-dark {
+            background: var(--ink);
+            color: var(--cream);
+            width: 100%;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .btn-dark:hover {
+            background: var(--text);
+        }
+
+        /* Outputs Section */
+        .outputs {
+            background: var(--parchment);
+            border-top: 1px solid var(--linen);
+        }
+
+        .outputs-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+
+        .outputs-header p {
+            font-size: 1.15rem;
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .outputs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .output-card {
+            background: var(--cream);
+            border: 1px solid var(--linen);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .output-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .output-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--glow) 0%, var(--amber) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .output-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--ink);
+            margin-bottom: 0.75rem;
+        }
+
+        .output-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Newsletter Section */
+        .newsletter {
+            background: linear-gradient(180deg, var(--twilight) 0%, var(--night) 100%);
+            color: var(--cream);
+            text-align: center;
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(232, 184, 109, 0.1) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .newsletter-content {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-light {
+            width: 20px;
+            height: 20px;
+            background: var(--glow);
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            box-shadow: var(--glow-medium);
+            animation: flicker 4s ease-in-out infinite;
+        }
+
+        .newsletter h2 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter p {
+            color: rgba(248, 244, 235, 0.7);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.75rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 1rem 1.25rem;
+            background: rgba(248, 244, 235, 0.1);
+            border: 1px solid rgba(248, 244, 235, 0.2);
+            border-radius: 6px;
+            color: var(--cream);
+            font-size: 1rem;
+        }
+
+        .newsletter-form input::placeholder {
+            color: rgba(248, 244, 235, 0.5);
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--glow);
+        }
+
+        .newsletter-form button {
+            padding: 1rem 1.5rem;
+            background: var(--glow);
+            color: var(--night);
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            background: var(--amber);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--night);
+            color: var(--cream);
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid rgba(248, 244, 235, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .footer-brand {
+            max-width: 300px;
+        }
+
+        .footer-brand .logo-text {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.95rem;
+            color: rgba(248, 244, 235, 0.6);
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 4rem;
+        }
+
+        .footer-column h4 {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--glow);
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-column a {
+            color: rgba(248, 244, 235, 0.7);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--glow);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(248, 244, 235, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: rgba(248, 244, 235, 0.5);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            width: 36px;
+            height: 36px;
+            background: rgba(248, 244, 235, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(248, 244, 235, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: var(--glow);
+            color: var(--night);
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .mobile-menu-btn span {
+            width: 24px;
+            height: 2px;
+            background: var(--ink);
+            transition: all 0.3s ease;
+        }
+
+        .nav.dark-section .mobile-menu-btn span {
+            background: var(--cream);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-sidebar {
+                position: static;
+            }
+
+            .rider-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .rider-image {
+                max-width: 300px;
+                margin: 0 auto;
+            }
+
+            .participation-options {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto 4rem;
+            }
+
+            .outputs-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .nav-cta {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            section {
+                padding: 5rem 1.5rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .map-container {
+                padding: 1.5rem;
+            }
+
+            .map-legend {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 3rem;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav dark-section" id="nav">
+        <a href="#" class="nav-logo">
+            <div class="logo-light"></div>
+            <span class="logo-text">Porchlight</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#route" class="nav-link">Route Map</a></li>
+            <li><a href="#ride-along" class="nav-link">Ride Along</a></li>
+            <li><a href="#outputs" class="nav-link">What We'll Create</a></li>
+        </ul>
+        <a href="#ride-along" class="nav-cta">Join the Journey</a>
+        <button class="mobile-menu-btn" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <!-- Stars -->
+        <div class="stars">
+            <div class="star" style="top: 12%; left: 8%;"></div>
+            <div class="star" style="top: 8%; left: 25%; animation-delay: -1s;"></div>
+            <div class="star" style="top: 20%; left: 45%; animation-delay: -2s;"></div>
+            <div class="star" style="top: 5%; left: 62%;"></div>
+            <div class="star" style="top: 15%; left: 78%; animation-delay: -0.5s;"></div>
+            <div class="star" style="top: 25%; left: 88%; animation-delay: -1.5s;"></div>
+            <div class="star" style="top: 10%; left: 35%; animation-delay: -2.5s;"></div>
+            <div class="star" style="top: 18%; left: 55%; animation-delay: -0.8s;"></div>
+            <div class="star" style="top: 22%; left: 15%; animation-delay: -1.8s;"></div>
+            <div class="star" style="top: 8%; left: 92%; animation-delay: -2.2s;"></div>
+        </div>
+
+        <!-- Horizon Glow -->
+        <div class="horizon-glow"></div>
+
+        <!-- Town Silhouette -->
+        <div class="town-silhouette">
+            <svg viewBox="0 0 1440 200" preserveAspectRatio="none" fill="none">
+                <defs>
+                    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur stdDeviation="4" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+                <!-- Town silhouette path -->
+                <path d="M0,200 L0,160 L80,160 L80,140 L100,140 L100,120 L120,120 L120,140 L140,140 L140,160 L180,160 L180,130 L200,130 L200,110 L220,90 L240,110 L240,130 L280,130 L280,160 L320,160 L320,145 L340,145 L340,160 L380,160 L380,100 L400,100 L400,80 L420,60 L440,80 L440,100 L460,100 L460,160 L520,160 L520,130 L550,130 L550,160 L600,160 L600,140 L630,140 L630,160 L680,160 L680,120 L700,120 L700,90 L720,70 L740,90 L740,120 L760,120 L760,160 L820,160 L820,150 L850,150 L850,160 L900,160 L900,110 L920,110 L920,85 L940,65 L960,85 L960,110 L980,110 L980,160 L1040,160 L1040,135 L1070,135 L1070,160 L1120,160 L1120,145 L1150,145 L1150,160 L1200,160 L1200,125 L1220,125 L1220,100 L1240,80 L1260,100 L1260,125 L1280,125 L1280,160 L1340,160 L1340,150 L1380,150 L1380,160 L1440,160 L1440,200 Z" fill="#0a1628"/>
+                <!-- Porch lights -->
+                <circle class="porch-light" cx="110" cy="115" r="3"/>
+                <circle class="porch-light" cx="410" cy="75" r="3"/>
+                <circle class="porch-light" cx="720" cy="65" r="3"/>
+                <circle class="porch-light" cx="940" cy="60" r="3"/>
+                <circle class="porch-light" cx="1240" cy="75" r="3"/>
+            </svg>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="hero-content">
+            <p class="hero-date">February — August 2027</p>
+            <h1 class="hero-title">Following the <em>Porchlight</em><br>Across America</h1>
+            <p class="hero-subtitle">A 5,000-mile bicycle journey to find where Americans still gather—and why it matters for our democracy.</p>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-value">5,000</div>
+                    <div class="hero-stat-label">Miles by Bicycle</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">60–90</div>
+                    <div class="hero-stat-label">Towns Studied</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">600+</div>
+                    <div class="hero-stat-label">Interviews</div>
+                </div>
+            </div>
+
+            <div class="hero-cta">
+                <a href="#route" class="btn btn-primary">Share Local Knowledge</a>
+                <a href="#ride-along" class="btn btn-secondary">Ride With Me</a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content reveal">
+                    <span class="section-label">The Mission</span>
+                    <h2 class="section-title">The places where Americans once gathered are <em>disappearing</em></h2>
+
+                    <p>For decades, researchers have documented the erosion of social trust and everyday gathering in America. Robert Putnam measured it in <em>Bowling Alone</em>. Surgeon General Vivek Murthy has called loneliness an epidemic. The data is everywhere: declining church attendance, collapsing civic organizations, empty Main Streets.</p>
+
+                    <p>But we have failed to make this visible. We talk about polarization and mental health, but rarely about the disappearing infrastructure of everyday connection—the diners, the lodges, the town halls, the front porches, the third places where democracy actually happens.</p>
+
+                    <blockquote class="about-quote">
+                        "A porchlight isn't grand or dramatic. It's quiet, but it tells you someone is home; that a place still gathers."
+                    </blockquote>
+
+                    <p>This expedition is a direct response to Putnam's call in <em>The Upswing</em> for a youth-led, apolitical, grassroots movement to reverse this decline. It will generate rigorous research—but if the findings remain locked in academic journals, the project fails.</p>
+
+                    <p>The goal is to make the erosion of civic life tangible—and to invite the public into the work while it is happening.</p>
+                </div>
+
+                <div class="about-sidebar reveal">
+                    <div class="what-ill-find">
+                        <h3>What I'm Looking For</h3>
+                        <ul class="place-list">
+                            <li class="place-item">
+                                <span class="place-icon">☕</span>
+                                <span>Diners and cafés where regulars still gather</span>
+                            </li>
+                            <li class="place-item">
+                                <span class="place-icon">💈</span>
+                                <span>Barbershops and salons as community hubs</span>
+                            </li>
+                            <li class="place-item">
+                                <span class="place-icon">📚</span>
+                                <span>Libraries where people linger</span>
+                            </li>
+                            <li class="place-item">
+                                <span class="place-icon">⛪</span>
+                                <span>Churches, mosques, temples with weekday life</span>
+                            </li>
+                            <li class="place-item">
+                                <span class="place-icon">🏛️</span>
+                                <span>VFW halls, Rotary clubs, lodges</span>
+                            </li>
+                            <li class="place-item">
+                                <span class="place-icon">🌳</span>
+                                <span>Parks and rec centers with real activity</span>
+                            </li>
+                            <li class="place-item">
+                                <span class="place-icon">🍺</span>
+                                <span>Bars with a true 5pm community</span>
+                            </li>
+                            <li class="place-item">
+                                <span class="place-icon">🏠</span>
+                                <span>Porches, stoops, and front-yard culture</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rider Section -->
+    <section class="rider">
+        <div class="container">
+            <div class="rider-grid reveal">
+                <div class="rider-image">
+                    <span class="rider-image-placeholder">👤</span>
+                </div>
+                <div class="rider-content">
+                    <span class="section-label">The Rider</span>
+                    <h2>A scholar, cyclist, and student of community</h2>
+                    <p>I've spent the past several years living in places that challenged and reshaped my understanding of community—teaching English in South Korea on a Fulbright Scholarship, studying comparative education in Scotland as a Marshall Scholar, and serving as student body president at SMU in Dallas.</p>
+                    <p>In 2027, I will defer law school for a year to carry out this expedition. It builds on my experience cycling across Korea and my upcoming rides across England and Scotland. These journeys have shown me that cycling is a unique way to engage with communities—slow enough to see, open enough to be approached.</p>
+                    <p>I believe we are living through a critical moment that will determine whether we can still come together as a people. This project is my response.</p>
+                    <div class="rider-credentials">
+                        <span class="credential">Marshall Scholar</span>
+                        <span class="credential">Fulbright Scholar</span>
+                        <span class="credential">University of Edinburgh</span>
+                        <span class="credential">University of Oxford (incoming)</span>
+                        <span class="credential">SMU Student Body President</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Route Map Section -->
+    <section class="route" id="route">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">The Route</span>
+                <h2 class="section-title">Help me find the places<br>Google can't show me</h2>
+                <p class="route-intro">This site includes a visible route map. But the most important places—where people actually gather—aren't marked on any map. That's where you come in.</p>
+            </div>
+
+            <div class="map-container reveal">
+                <svg class="usa-map" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid meet">
+                    <!-- Simplified US map outline -->
+                    <path class="state" d="M158,453 L164,480 L182,502 L205,510 L220,530 L235,540 L260,545 L290,540 L310,535 L330,538 L370,535 L400,540 L430,550 L470,555 L500,548 L520,545 L550,540 L600,530 L650,510 L680,490 L700,470 L720,460 L750,440 L780,410 L800,380 L820,340 L835,300 L840,260 L830,220 L810,180 L790,150 L760,120 L720,100 L680,90 L640,85 L600,82 L560,80 L520,78 L480,80 L440,85 L400,95 L360,105 L320,120 L280,140 L240,165 L200,195 L170,230 L150,270 L140,310 L135,350 L140,390 L150,430 L158,453 Z"/>
+
+                    <!-- Route line (stylized path across America) -->
+                    <path class="route-line" d="M200,280 C280,260 350,290 420,270 S500,300 580,280 S660,310 720,290 S780,320 830,300"/>
+
+                    <!-- Route dots -->
+                    <circle class="route-dot" cx="200" cy="280" r="6"/>
+                    <circle class="route-dot" cx="320" cy="275" r="4"/>
+                    <circle class="route-dot" cx="420" cy="270" r="4"/>
+                    <circle class="route-dot" cx="520" cy="285" r="4"/>
+                    <circle class="route-dot" cx="620" cy="275" r="4"/>
+                    <circle class="route-dot" cx="720" cy="290" r="4"/>
+                    <circle class="route-dot" cx="830" cy="300" r="6"/>
+                </svg>
+
+                <div class="map-legend">
+                    <div class="legend-item">
+                        <span class="legend-dot start"></span>
+                        <span>Start/End Points</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot route"></span>
+                        <span>Planned Route</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="share-knowledge reveal">
+                <h3>Share What You Know</h3>
+                <p>Tell me about the gathering places in your town—the ones that still hold community together.</p>
+
+                <div class="knowledge-examples">
+                    <span class="example-chip">"There's a town meeting at this café every Tuesday"</span>
+                    <span class="example-chip">"This bar has a real 5pm happy hour crowd"</span>
+                    <span class="example-chip">"The library is where people actually linger"</span>
+                </div>
+
+                <form class="form-grid" id="knowledge-form">
+                    <div class="form-group">
+                        <label for="your-name">Your Name</label>
+                        <input type="text" id="your-name" name="name" placeholder="Jane Smith">
+                    </div>
+                    <div class="form-group">
+                        <label for="your-email">Email</label>
+                        <input type="email" id="your-email" name="email" placeholder="jane@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="town">Town or City</label>
+                        <input type="text" id="town" name="town" placeholder="Austin, TX">
+                    </div>
+                    <div class="form-group">
+                        <label for="place-type">Type of Place</label>
+                        <select id="place-type" name="type">
+                            <option value="">Select a type...</option>
+                            <option value="diner">Diner / Café / Restaurant</option>
+                            <option value="bar">Bar / Pub</option>
+                            <option value="library">Library</option>
+                            <option value="barber">Barbershop / Salon</option>
+                            <option value="church">Church / Mosque / Temple</option>
+                            <option value="civic">Civic Club / Lodge / VFW</option>
+                            <option value="park">Park / Rec Center</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="place-name">Name of the Place</label>
+                        <input type="text" id="place-name" name="place" placeholder="Lou's Diner">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="description">What happens there? Why does it matter?</label>
+                        <textarea id="description" name="description" placeholder="Tell me what makes this place special—when do people gather? What do they do? Why does it feel like community?"></textarea>
+                    </div>
+                    <div class="form-group full-width form-submit">
+                        <button type="submit" class="btn btn-primary">Submit This Place</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ride Along Section -->
+    <section class="ride-along" id="ride-along">
+        <div class="container">
+            <div class="ride-along-header reveal">
+                <span class="section-label">Join the Journey</span>
+                <h2 class="section-title">Turn a solo journey into a <em>national civic expedition</em></h2>
+                <p>This project becomes meaningful when it becomes shared. I'm inviting Americans to walk, ride, or join me—however briefly—as I pass through their communities.</p>
+            </div>
+
+            <div class="participation-options reveal">
+                <div class="participation-card" data-type="walk">
+                    <div class="participation-icon">🚶</div>
+                    <h3>Walk a Mile</h3>
+                    <p>Join me for a brief walk through your town. Share what you see. Point out what's changed.</p>
+                </div>
+                <div class="participation-card" data-type="ride">
+                    <div class="participation-icon">🚴</div>
+                    <h3>Ride for a Day</h3>
+                    <p>Cycle alongside me for a day's journey between towns. Side-by-side conversations reveal what interviews miss.</p>
+                </div>
+                <div class="participation-card" data-type="leg">
+                    <div class="participation-icon">🗺️</div>
+                    <h3>Join for a Leg</h3>
+                    <p>Travel with me for multiple days as we cross a region together. Become part of the expedition.</p>
+                </div>
+            </div>
+
+            <div class="ride-along-form reveal">
+                <h3>Register Your Interest</h3>
+                <form class="form-grid" id="ridealong-form">
+                    <div class="form-group">
+                        <label for="ra-name">Your Name</label>
+                        <input type="text" id="ra-name" name="name" placeholder="Your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="ra-email">Email</label>
+                        <input type="email" id="ra-email" name="email" placeholder="you@example.com">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="ra-location">Where are you located?</label>
+                        <input type="text" id="ra-location" name="location" placeholder="City, State">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="ra-participation">How would you like to participate?</label>
+                        <select id="ra-participation" name="participation">
+                            <option value="">Select an option...</option>
+                            <option value="walk">Walk with me for a mile</option>
+                            <option value="day">Ride with me for a day</option>
+                            <option value="leg">Join for a longer leg</option>
+                            <option value="host">Host me for a night</option>
+                            <option value="event">Help organize a local event</option>
+                            <option value="other">Other (describe below)</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="ra-message">Anything else you'd like to share?</label>
+                        <textarea id="ra-message" name="message" placeholder="Tell me about yourself, your community, or what draws you to this project..."></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <button type="submit" class="btn btn-dark">Register Interest</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Outputs Section -->
+    <section class="outputs" id="outputs">
+        <div class="container">
+            <div class="outputs-header reveal">
+                <span class="section-label">What We'll Create</span>
+                <h2 class="section-title">Research that reaches beyond the academy</h2>
+                <p>This expedition will produce the first comprehensive, ground-level study of American gathering since Bowling Alone—but the goal is public impact, not just publication.</p>
+            </div>
+
+            <div class="outputs-grid reveal">
+                <div class="output-card">
+                    <div class="output-icon">📊</div>
+                    <h3>National Dataset</h3>
+                    <p>Aggregated surveys, interviews, and third-place observations—the first cross-regional measure of American gathering patterns in a generation.</p>
+                </div>
+                <div class="output-card">
+                    <div class="output-icon">📖</div>
+                    <h3>Book: Porchlight</h3>
+                    <p>An ethnographic narrative weaving field data with lived stories—chapters organized by region and civic theme.</p>
+                </div>
+                <div class="output-card">
+                    <div class="output-icon">📝</div>
+                    <h3>Op-Eds & Essays</h3>
+                    <p>Bi-monthly dispatches from the road in major outlets—"5 PM Across Arizona" and "New Horizons in New Hampshire."</p>
+                </div>
+                <div class="output-card">
+                    <div class="output-icon">🎬</div>
+                    <h3>Interview Series</h3>
+                    <p>Video portraits of residents and civic leaders—humanizing the data and amplifying local voices.</p>
+                </div>
+                <div class="output-card">
+                    <div class="output-icon">🎪</div>
+                    <h3>Ride-to-Porch Events</h3>
+                    <p>Ten public square gatherings in major stops—where strangers become a visible community.</p>
+                </div>
+                <div class="output-card">
+                    <div class="output-icon">📱</div>
+                    <h3>Social Documentation</h3>
+                    <p>Real-time storytelling from the road—third places, porchlights, and people who still gather.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="newsletter-content">
+            <div class="newsletter-light"></div>
+            <h2>Follow the Journey</h2>
+            <p>Receive dispatches from the road—stories of gathering places, interviews with civic leaders, and updates on the route.</p>
+            <form class="newsletter-form" id="newsletter-form">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo-text">
+                    <div class="logo-light"></div>
+                    Porchlight
+                </div>
+                <p>A bicycle journey toward America's civic revival. Following porchlight to porchlight, town to town, mapping where people still show up for one another.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Project</h4>
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#route">Route Map</a></li>
+                        <li><a href="#ride-along">Ride Along</a></li>
+                        <li><a href="#outputs">What We'll Create</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="mailto:hello@porchlight.journey">Email</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Press Kit</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2027 Porchlight. A project in pursuit of civic renewal.</p>
+            <div class="footer-social">
+                <a href="#" aria-label="Instagram">📷</a>
+                <a href="#" aria-label="Twitter">🐦</a>
+                <a href="#" aria-label="Email">✉️</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation scroll behavior
+        const nav = document.getElementById('nav');
+        const heroSection = document.querySelector('.hero');
+        let lastScroll = 0;
+
+        function updateNav() {
+            const scrollY = window.scrollY;
+            const heroHeight = heroSection.offsetHeight;
+
+            // Add scrolled class
+            if (scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+
+            // Toggle dark section class
+            if (scrollY < heroHeight - 100) {
+                nav.classList.add('dark-section');
+            } else {
+                nav.classList.remove('dark-section');
+            }
+
+            lastScroll = scrollY;
+        }
+
+        window.addEventListener('scroll', updateNav);
+        updateNav();
+
+        // Scroll reveal animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Participation card selection
+        const participationCards = document.querySelectorAll('.participation-card');
+        const participationSelect = document.getElementById('ra-participation');
+
+        participationCards.forEach(card => {
+            card.addEventListener('click', () => {
+                participationCards.forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+
+                const type = card.dataset.type;
+                const selectValue = type === 'walk' ? 'walk' : type === 'ride' ? 'day' : 'leg';
+                participationSelect.value = selectValue;
+
+                // Scroll to form
+                document.querySelector('.ride-along-form').scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            });
+        });
+
+        // Form submissions
+        document.getElementById('knowledge-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for sharing! Your local knowledge will help shape this journey.');
+            e.target.reset();
+        });
+
+        document.getElementById('ridealong-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your interest in joining the journey! I\'ll be in touch as the route develops.');
+            e.target.reset();
+            participationCards.forEach(c => c.classList.remove('selected'));
+        });
+
+        document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Welcome to the journey. You\'ll receive updates as the expedition develops.');
+            e.target.reset();
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
